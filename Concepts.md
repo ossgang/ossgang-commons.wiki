@@ -22,9 +22,16 @@ Filter method will be called async on each update of ``a``. If it returns true, 
 
 When we bind:
 ```
-ObservableValue<T> a = service.provideObservable();
-Property<T> b = someProperty();
-Bindings.bind(b).to(a);
+Observable<T> a = service.provideObservable();
+Property<? super T> b = someProperty();
+Bindings.bind(b).to(a).withExceptionHandler(...);
 ```
 is equivalent to ``a.subscribe(b::set)``. It is not guaranteed that ``b`` will always have the same value as ``a``, as ``b.set()`` can throw to refuse updates. As any subscription, ``b.set()`` is invoked asynchronously.
 
+Draft for bidirectional bindings:
+```
+Property<T> a = service.provideProperty();
+Property<T> b = someProperty();
+Bindings.bind(b).bidirectionally().to(a);
+```
+is ~equivalent to ``a.subscribe(b::set)`` and ``b.subscribe(a::set)`` with some mechanism to resolve cycles.
