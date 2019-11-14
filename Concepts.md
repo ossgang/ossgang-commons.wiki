@@ -35,3 +35,15 @@ Property<T> b = someProperty();
 Bindings.bind(b).bidirectionally().to(a);
 ```
 is ~equivalent to ``a.subscribe(b::set)`` and ``b.subscribe(a::set)`` with some mechanism to resolve cycles.
+
+
+```
+Property<T> a = service.provideProperty();
+Property<T> b = a.mapBidi(v -> v - 0, v -> v + 42)
+b.set(0)
+// assert(aToB(bToA(v)) == v)
+// >> a.set(bToA(v))
+// >> a propagates update of 42
+// >> b propagates update of 42 ?!?
+
+```
