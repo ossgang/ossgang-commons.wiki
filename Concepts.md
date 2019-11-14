@@ -2,9 +2,9 @@
 We have
 * Observable
 * ObservableValue = Observable + get()
-* * get() returns the latest (cached) value. If no value exist, returns null. It never throws.
+  * get() returns the latest (cached) value. If no value exist, returns null. It never throws.
 * Property = ObservableValue + set()
-* * set() can throw.
+  * set() can have side effects, and throw if a value is refused.
 * Observer
 
 
